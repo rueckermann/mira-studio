@@ -1,0 +1,8 @@
+Stock: 831.0 x 531.0 x 109.2 mm
+Work zero: Stock top, front-left corner
+Safe height: 10.0 mm above zero
+1. Roughing with 12 mm flat end mill: 639.3 m of cutting, about 213 min
+2. Finishing with 6 mm ball nose: 464.4 m of cutting, about 186 min
+Total machining time: about 399 min
+
+Run the files in order. Before each file: fit the bit it names, zero Z on the stock top (or the table if the job says so), and air-cut with Z raised the first time.
