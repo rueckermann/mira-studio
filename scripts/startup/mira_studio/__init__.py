@@ -12,8 +12,8 @@ Loaded at start-up with Blender's other built-in scripts (scripts/startup):
 import bpy
 from bpy.app.handlers import persistent
 
-MIRA_MIRA_NAME = "Mira Studio"
-MIRA_MIRA_VERSION = "0.2.0"  # keep in step with source/blender/blenkernel/BKE_mira.hh
+MIRA_STUDIO_NAME = "Mira Studio"
+MIRA_STUDIO_VERSION = "0.2.0"  # keep in step with source/blender/blenkernel/BKE_mira.hh
 
 from . import cam, max_layer, render_presets, settings, workspaces
 

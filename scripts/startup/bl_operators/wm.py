@@ -3665,12 +3665,12 @@ class WM_MT_splash_about(Menu):
 
         col.separator(factor=2.0)
         col.label(text="Mira Studio is free software, based on Blender")
-        col.label(text="Blender is made by the Blender Foundation and community")
+        col.label(text="Blender is made by the Blender Foundation")
         col.label(text="Licensed under the GNU General Public License")
 
         col = split.column(align=True)
         col.emboss = 'PULLDOWN_MENU'
-        col.operator("wm.url_open_preset", text="Donate", icon='FUND').type = 'FUND'
+        col.operator("wm.url_open_preset", text="Donate to Blender", icon='FUND').type = 'FUND'
         col.operator("wm.url_open_preset", text="What's New", icon='URL').type = 'RELEASE_NOTES'
         col.separator(factor=2.0)
         col.operator("wm.url_open_preset", text="Credits", icon='URL').type = 'CREDITS'

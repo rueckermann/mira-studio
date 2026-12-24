@@ -46,6 +46,12 @@ def step(fn):
 
 
 @step
+def close_splash():
+    bpy.context.preferences.view.smooth_view = 0
+    mark("key_Escape")
+
+
+@step
 def start():
     win = bpy.context.window_manager.windows[0]
     say(f"workspace={win.workspace.name}")
@@ -72,6 +78,11 @@ def shot_dropdown():
 
 
 @step
+def close_dropdown():
+    mark("key_Escape")
+
+
+@step
 def close_and_quad():
     with bpy.context.temp_override(**ctx()):
         bpy.ops.wm.call_menu_pie(name="MIRA_MT_quad_menu")
@@ -80,6 +91,11 @@ def close_and_quad():
 @step
 def shot_quad():
     mark("quad_menu")
+
+
+@step
+def close_quad():
+    mark("key_Escape")
 
 
 @step
@@ -101,9 +117,28 @@ def generate():
         bpy.context.scene.mira_cam.resolution = 1.0
         with bpy.context.temp_override(**ctx()):
             res = bpy.ops.mira_cam.generate()
-            bpy.ops.view3d.view_all()
+            bpy.ops.view3d.view_selected()
         say(f"generate: {res}")
         say(bpy.context.scene.mira_cam.summary.replace("\n", " | "))
+
+
+@step
+def settle():
+    # The CNC panel grows once the summary appears; let it finish animating.
+    for area in bpy.context.window_manager.windows[0].screen.areas:
+        area.tag_redraw()
+    mark("move_1150_450")
+
+
+@step
+def settle_back():
+    mark("move_700_600")
+
+
+@step
+def settle_more():
+    for area in bpy.context.window_manager.windows[0].screen.areas:
+        area.tag_redraw()
 
 
 @step

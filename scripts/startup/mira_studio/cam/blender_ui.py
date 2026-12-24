@@ -335,9 +335,16 @@ class MIRA_CAM_OT_send_to_cam(bpy.types.Operator):
         return bpy.ops.mira.set_workspace(category="CAM")
 
 
-def _multiline(layout, text, icon='NONE'):
-    for i, line in enumerate(text.splitlines()):
-        layout.label(text=line, icon=icon if i == 0 else 'BLANK1')
+def _multiline(context, layout, text, icon='NONE'):
+    """Labels don't wrap, so wrap the text to the sidebar's width ourselves."""
+    import textwrap
+    width = context.region.width if context.region else 300
+    chars = max(18, int(width / (6.4 * context.preferences.system.ui_scale)) - 8)
+    first = True
+    for paragraph in text.splitlines():
+        for line in textwrap.wrap(paragraph, chars) or [""]:
+            layout.label(text=line, icon=icon if first else 'BLANK1')
+            first = False
 
 
 class _CamPanel:
@@ -359,9 +366,11 @@ class MIRA_CAM_PT_main(_CamPanel, bpy.types.Panel):
         else:
             layout.label(text="Select the model to cut", icon='INFO')
         col = layout.column()
-        col.prop(s, "machine")
-        col.prop(s, "post")
-        col.prop(s, "origin")
+        col.use_property_split = True
+        col.use_property_decorate = False
+        col.prop(s, "machine", text="Machine")
+        col.prop(s, "post", text="G-code")
+        col.prop(s, "origin", text="Work zero")
         row = layout.row()
         row.scale_y = 1.5
         row.operator(MIRA_CAM_OT_generate.bl_idname, icon='PLAY')
@@ -369,9 +378,9 @@ class MIRA_CAM_PT_main(_CamPanel, bpy.types.Panel):
         row.operator(MIRA_CAM_OT_export.bl_idname, icon='EXPORT')
         row.operator(MIRA_CAM_OT_clear.bl_idname, text="", icon='TRASH')
         if s.summary:
-            _multiline(layout.box(), s.summary, 'INFO')
+            _multiline(context, layout.box(), s.summary, 'INFO')
         if s.warnings:
-            _multiline(layout.box(), s.warnings, 'ERROR')
+            _multiline(context, layout.box(), s.warnings, 'ERROR')
         layout.label(text="Always air-cut first with Z raised", icon='LOCKED')
 
 
