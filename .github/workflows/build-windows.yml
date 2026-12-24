@@ -1,0 +1,153 @@
+# Builds Mira Studio for Windows on GitHub's servers and makes the installer.
+#
+# It runs by itself after every upload to the main branch, and can also be
+# started by hand from the Actions tab ("Run workflow"). A finished build is
+# published on the Releases page as "Mira Studio (latest Windows build)".
+# Pushing a tag such as v0.2.0 also makes a draft release for that version.
+#
+# Every run, passed or failed, saves the tail of its logs to the "build-logs"
+# branch, so problems can be read without opening the Actions page.
+name: Build Mira Studio for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore:
+      - "**.md"
+      - "mira/docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 360
+    env:
+      # Blender's precompiled Windows libraries, at the exact version Blender 5.3.1 uses.
+      LIB_URL: https://projects.blender.org/blender/lib-windows_x64.git
+      LIB_BRANCH: blender-v5.3-release
+      LIB_COMMIT: 4d0478217fd7f53e785cdbac95de8f726f35cd55
+      MSYS_NO_PATHCONV: "1"
+    steps:
+      - name: Pick the drive with the most free space
+        shell: pwsh
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, @{n="Free GB";e={[math]::Round($_.Free/1GB,1)}}
+          $best = Get-PSDrive -PSProvider FileSystem | Where-Object { $_.Free -gt 0 } |
+                  Sort-Object Free -Descending | Select-Object -First 1
+          $work = "$($best.Name):/mira"
+          New-Item -ItemType Directory -Force -Path "$work/logs" | Out-Null
+          "WORK=$work" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Working folder: $work"
+
+      - name: Get the Mira Studio source
+        uses: actions/checkout@v4
+        with:
+          path: src
+          lfs: false
+
+      - name: Get Blender's precompiled Windows libraries
+        shell: bash
+        timeout-minutes: 75
+        run: |
+          export GIT_LFS_SKIP_SMUDGE=1
+          LIB="$WORK/lib/windows_x64"
+          mkdir -p "$LIB" && cd "$LIB"
+          {
+            git init -q
+            git remote add origin "$LIB_URL"
+            if git fetch --depth 1 origin "$LIB_COMMIT"; then
+              echo "Using libraries at $LIB_COMMIT"
+            else
+              echo "Exact version not fetchable; using the $LIB_BRANCH branch"
+              git fetch --depth 1 origin "$LIB_BRANCH"
+            fi
+            git checkout -q FETCH_HEAD
+            git lfs install --local
+            git lfs pull
+            git log -1 --format="libraries: %H %cd"
+            rm -rf .git/lfs/objects   # the files are checked out; the second copy only wastes space
+            du -sh .
+          } 2>&1 | tee "$WORK/logs/1-libraries.log"
+
+      - name: Configure
+        shell: bash
+        run: |
+          cmake -S src -B "$WORK/build" -G "Visual Studio 17 2022" -A x64 \
+            -C src/mira/build/mira_windows_release.cmake \
+            -DLIBDIR="$WORK/lib/windows_x64" 2>&1 | tee "$WORK/logs/2-configure.log"
+
+      - name: Compile (2 to 4 hours)
+        shell: bash
+        timeout-minutes: 300   # stop early enough for the log to be saved
+        run: |
+          cmake --build "$WORK/build" --config Release --target INSTALL --parallel 2 \
+            -- -nologo -verbosity:minimal 2>&1 | tee "$WORK/logs/3-compile.log"
+
+      - name: Package Mira Studio
+        shell: pwsh
+        run: |
+          Start-Transcript -Path "$env:WORK/logs/4-package.log"
+          try {
+            & src/mira/installer/package_windows.ps1 -BuildDir "$env:WORK/build" -SourceDir src -OutDir dist
+          } finally {
+            Stop-Transcript
+          }
+
+      - name: Keep the installer with this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mira-Studio-Windows
+          path: dist/*
+          retention-days: 30
+
+      - name: Publish the latest build on the Releases page
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/.*MIRA_STUDIO_VERSION "\([^"]*\)".*/\1/p' src/source/blender/blenkernel/BKE_mira.hh)
+          gh release delete windows-latest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create windows-latest dist/* -R "$GITHUB_REPOSITORY" --prerelease \
+            --target "$GITHUB_SHA" --title "Mira Studio $VERSION (latest Windows build)" \
+            --notes-file src/mira/installer/RELEASE-NOTES.md
+
+      - name: Publish a draft release (version tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          draft: true
+          body_path: src/mira/installer/RELEASE-NOTES.md
+
+      - name: Save the build logs to the build-logs branch
+        if: always()
+        shell: bash
+        run: |
+          OUT="$RUNNER_TEMP/build-logs"
+          rm -rf "$OUT" && mkdir -p "$OUT" && cd "$OUT"
+          {
+            echo "result: ${{ job.status }}"
+            echo "commit: $GITHUB_SHA"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (attempt $GITHUB_RUN_ATTEMPT)"
+            echo "finished: $(date -u '+%Y-%m-%d %H:%M UTC')"
+          } > status.txt
+          for f in "$WORK"/logs/*.log; do
+            [ -f "$f" ] || continue
+            tail -n 300 "$f" > "$(basename "$f" .log)-tail.txt"
+          done
+          grep -h -n -E " error [A-Z]+[0-9]+|CMake Error|fatal error|error MSB[0-9]+|error LNK[0-9]+|^Error|FAILED|Exception" \
+            "$WORK"/logs/*.log 2>/dev/null | head -n 300 > errors.txt || true
+          git init -q -b build-logs
+          git add -A
+          git -c user.name="Mira build" -c user.email="mira-build@users.noreply.github.com" \
+            commit -q -m "Windows build ${{ job.status }} for $GITHUB_SHA"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" build-logs

@@ -1,0 +1,18 @@
+# Mira Studio stores its binary assets (default scene, icons, studio lights) as normal
+# git files, not Git LFS, so a plain clone builds. Large test data is not included.
+scripts/modules/_bpy_internal/assets/remote_library/*_openapi.py linguist-generated=true
+
+# Binary files: never change line endings (Windows checkouts convert text files)
+*.blend binary
+*.blend? binary
+*.png binary
+*.jpg binary
+*.exr binary
+*.hdr binary
+*.dat binary
+*.ico binary
+*.icc binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.zip binary

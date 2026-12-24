@@ -549,7 +549,7 @@ static bool bli_executable_path_get(LPWSTR path, DWORD size)
     /* Failed to remove the file spec. Use the original path. */
     return true;
   }
-  if (!PathAppendW(executable_path, L"blender-launcher.exe")) {
+  if (!PathAppendW(executable_path, L"Mira Studio.exe")) {
     /* Failed to append the new filename. Use the original path. */
     return true;
   }

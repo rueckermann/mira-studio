@@ -66,6 +66,23 @@ EDITS = [
     ("source/creator/blender_launcher_win32.c", [
         ('L"blender.exe"', 'L"mira-studio.exe"', 1),
     ]),
+    # ---- Windows code that finds the program by file name (the installer
+    #      renames blender.exe -> mira-studio.exe, blender-launcher.exe -> Mira Studio.exe)
+    ("source/blender/blenlib/intern/system_win32.cc", [
+        ('PathAppendW(executable_path, L"blender-launcher.exe")',
+         'PathAppendW(executable_path, L"Mira Studio.exe")', 1),
+    ]),
+    ("source/blender/blenlib/intern/winstuff.cc", [
+        ('strstr(blender_path, "blender.exe")', 'strstr(blender_path, "mira-studio.exe")', 1),
+        ('strcpy(blender_app, "blender-launcher.exe");', 'strcpy(blender_app, "Mira Studio.exe");', 1),
+    ]),
+    ("intern/ghost/intern/GHOST_WindowWin32.cc", [
+        ('strstr(blender_path, "blender.exe")', 'strstr(blender_path, "mira-studio.exe")', 1),
+        ('strcpy(blender_app, "blender-launcher.exe");', 'strcpy(blender_app, "Mira Studio.exe");', 1),
+    ]),
+    ("intern/ghost/intern/GHOST_SystemWin32.cc", [
+        ('strstr(filename, "blender.exe")', 'strstr(filename, "mira-studio.exe")', 1),
+    ]),
     # ---- Linux menu entry
     ("release/freedesktop/blender.desktop", [
         ("Name=Blender", "Name=Mira Studio", 1),
@@ -133,7 +150,7 @@ def main():
         path = os.path.join(ROOT, rel)
         text = open(path, encoding="utf-8").read()
         for old, new, count in edits:
-            if new in text and old not in text:
+            if new in text:
                 continue  # already applied
             n = text.count(old)
             if n == 0 or (count is not None and n != count):
