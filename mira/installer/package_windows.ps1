@@ -24,10 +24,22 @@ Rename-Item "$app/blender.exe" "mira-studio.exe"
 if (Test-Path "$app/blender-launcher.exe") { Rename-Item "$app/blender-launcher.exe" "Mira Studio.exe" }
 if (Test-Path "$app/blender.pdb") { Remove-Item "$app/blender.pdb" }
 
-# helper scripts that start the program by name
+# Build tools that land in the same folder as the program; they are not part of Mira Studio.
+foreach ($pattern in @("makesdna.*", "makesrna.*", "msgfmt.*", "datatoc.*", "shader_tool.*",
+                       "zstd_compress.*", "*.lib", "*.exp", "*.pdb", "*.ilk")) {
+    Get-ChildItem -Path $app -Filter $pattern -File | ForEach-Object {
+        Write-Host "Removing build file $($_.Name)"
+        Remove-Item $_.FullName
+    }
+}
+
+# helper scripts that start the program by name ("%~dp0\blender" or blender.exe)
 Get-ChildItem "$app" -Filter "*.cmd" | ForEach-Object {
     $text = Get-Content $_.FullName -Raw
+    $text = $text -replace '(?<=\\)blender(\.exe)?(?=")', 'mira-studio.exe'
     $text = $text -replace "blender\.exe", "mira-studio.exe"
+    $text = $text -replace "https://projects\.blender\.org", "https://github.com/rueckermann/mira-studio/issues"
+    $text = $text -replace "(?i)(starting|close|closing|run) blender", '$1 Mira Studio'
     $newName = $_.Name -replace "^blender_", "mira_"
     Set-Content -Path (Join-Path $app $newName) -Value $text -NoNewline
     if ($newName -ne $_.Name) { Remove-Item $_.FullName }

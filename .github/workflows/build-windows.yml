@@ -114,7 +114,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(sed -n 's/.*MIRA_STUDIO_VERSION "\([^"]*\)".*/\1/p' src/source/blender/blenkernel/BKE_mira.hh)
+          VERSION=$(sed -n 's/^#define MIRA_STUDIO_VERSION "\([^"]*\)".*/\1/p' src/source/blender/blenkernel/BKE_mira.hh)
           gh release delete windows-latest --yes --cleanup-tag -R "$GITHUB_REPOSITORY" || true
           gh release create windows-latest dist/* -R "$GITHUB_REPOSITORY" --prerelease \
             --target "$GITHUB_SHA" --title "Mira Studio $VERSION (latest Windows build)" \
