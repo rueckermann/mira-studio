@@ -1,0 +1,47 @@
+**********************
+PowerShell transcript start
+Start time: 20261224195013
+Username: runnervm4wwbs\runneradmin
+RunAs User: runnervm4wwbs\runneradmin
+Configuration Name: 
+Machine: runnervm4wwbs (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Program Files\PowerShell\7\pwsh.dll -command . 'D:\a\_temp\e9d0a9e0-b874-483b-9452-3dc3ae9e4ced.ps1'
+Process ID: 8008
+PSVersion: 7.6.11
+PSEdition: Core
+GitCommitId: 7.6.11
+OS: Microsoft Windows 10.0.20348
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is D:/mira/logs/4-package.log
+Packaging D:\mira\build\bin\Release
+Removing build file makesdna.exe
+Removing build file makesdna.pdb
+Removing build file makesrna.exe
+Removing build file makesrna.pdb
+Removing build file msgfmt.exe
+Removing build file msgfmt.pdb
+Removing build file datatoc.exe
+Removing build file shader_tool.exe
+Removing build file zstd_compress.exe
+Removing build file blender_cpu_check.lib
+Removing build file blender.lib
+Removing build file BlendThumb.lib
+Removing build file blender.exp
+Portable zip: dist\Mira-Studio-0.2.0-Windows-portable.zip
+
+
+    Directory: D:\a\mira-studio\mira-studio\dist
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          12/24/2026  7:52 PM      210453517 Mira-Studio-0.2.0-Setup.exe
+-a---          12/24/2026  7:50 PM      300687996 Mira-Studio-0.2.0-Windows-portable.zip
+**********************
+PowerShell transcript end
+End time: 20261224195255
+**********************

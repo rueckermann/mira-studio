@@ -1,0 +1,152 @@
+loading initial cache file src/mira/build/mira_windows_release.cmake
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.20348.
+-- The C compiler identification is MSVC 19.44.35230.0
+-- The CXX compiler identification is MSVC 19.44.35230.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Enterprise/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for malloc_stats
+-- Looking for malloc_stats - not found
+-- Using pre-compiled LIBDIR: D:/mira/lib/windows_x64
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Found required Ceres dependency: absl version 20250814 in D:/mira/lib/windows_x64/abseil/lib/cmake/absl
+-- Found required Ceres dependency: Eigen version 5.0.1 in D:/mira/lib/windows_x64/eigen/share/eigen3/cmake
+-- Found Ceres version: 2.3.0 installed in: D:/mira/lib/windows_x64/ceres with components: [EigenSparse, SparseLinearAlgebraLibrary, SchurSpecializations]
+-- Found OpenColorIO: D:/mira/lib/windows_x64/opencolorio/lib/cmake/OpenColorIO/OpenColorIOConfig.cmake (found version "2.5.0")
+-- Performing Test SUPPORTS_NEON_BUILD
+-- Performing Test SUPPORTS_NEON_BUILD - Failed
+-- Found SYCL: D:/mira/lib/windows_x64/dpcpp/lib/sycl9.lib (found version "9.0.0")
+-- Found LevelZero: D:/mira/lib/windows_x64/level-zero/lib/ze_loader.lib
+-- Could NOT find DLSS (missing: DLSS_INCLUDE_DIR) 
+-- DLSS not found, disabling WITH_DLSS
+-- Finding Python Module File: certifi/cacert.pem
+-- Tests: Using Python executable: D:/mira/lib/windows_x64/python/313/bin/python$<$<CONFIG:Debug>:_d>.exe
+-- Found Git: C:/Program Files/Git/ucrt64/bin/git.exe (found version "2.56.1.windows.2")
+-- C Compiler:   "MSVC"
+-- C++ Compiler: "MSVC"
+-- 
+Blender Configuration
+=====================
+
+  Build Options:
+  - WITH_ALEMBIC                        ON
+  - WITH_BULLET                         ON
+  - WITH_CLANG                          OFF
+  - WITH_CYCLES                         ON
+  - WITH_FFTW3                          ON
+  - WITH_FREESTYLE                      ON
+  - WITH_GMP                            ON
+  - WITH_HARU                           ON
+  - WITH_IK_ITASC                       ON
+  - WITH_IK_SOLVER                      ON
+  - WITH_INPUT_NDOF                     ON
+  - WITH_INPUT_IME                      ON
+  - WITH_INTERNATIONAL                  ON
+  - WITH_JOLT                           ON
+  - WITH_MANIFOLD                       ON
+  - WITH_MATERIALX                      ON
+  - WITH_OPENIMAGEDENOISE               ON
+  - WITH_OPENSUBDIV                     ON
+  - WITH_OPENTIMELINEIO                 ON
+  - WITH_OPENVDB                        ON
+  - WITH_POTRACE                        ON
+  - WITH_PUGIXML                        ON
+  - WITH_QUADRIFLOW                     ON
+  - WITH_TBB                            ON
+  - WITH_USD                            ON
+  - WITH_XR_OPENXR                      ON
+
+  Compiler Options:
+  - WITH_BUILDINFO                      OFF
+  - WITH_OPTIMIZED_BUILD_TOOLS          ON
+
+  System Options:
+  - WITH_INSTALL_PORTABLE               ON
+  - WITH_TBB_MALLOC_PROXY               ON
+  - WITH_MEM_VALGRIND                   OFF
+
+  GHOST Options:
+  - WITH_GHOST_DEBUG                    OFF
+  - WITH_GHOST_SDL                      OFF
+
+  Profiling Options:
+  - WITH_TRACY                          OFF
+
+  Image Formats:
+  - WITH_IMAGE_CINEON                   ON
+  - WITH_IMAGE_OPENJPEG                 ON
+
+  Audio:
+  - WITH_AUDASPACE                      ON
+  - WITH_RUBBERBAND                     ON
+  - WITH_CODEC_FFMPEG                   ON
+  - WITH_CODEC_SNDFILE                  ON
+  - WITH_COREAUDIO                      OFF
+  - WITH_JACK                           OFF
+  - WITH_JACK_DYNLOAD                   
+  - WITH_OPENAL                         ON
+  - WITH_PULSEAUDIO                     OFF
+  - WITH_PULSEAUDIO_DYNLOAD             
+  - WITH_SDL_AUDIO                      OFF
+  - WITH_WASAPI                         ON
+
+  Python:
+  - WITH_PYTHON_INSTALL                 ON
+  - WITH_PYTHON_INSTALL_NUMPY           ON
+  - WITH_PYTHON_INSTALL_ZSTANDARD       ON
+  - WITH_PYTHON_MODULE                  OFF
+  - WITH_PYTHON_SAFETY                  OFF
+
+  Modifiers:
+  - WITH_MOD_FLUID                      ON
+  - WITH_MOD_OCEANSIM                   ON
+  - WITH_MOD_REMESH                     ON
+
+  Rendering:
+  - WITH_HYDRA                          ON
+
+  Rendering (Cycles):
+  - WITH_CYCLES_OSL                     ON
+  - WITH_EMBREE                         ON
+  - WITH_CYCLES_PATH_GUIDING            ON
+  - WITH_CYCLES_DEVICE_OPTIX            OFF
+  - WITH_CYCLES_DEVICE_CUDA             ON
+  - WITH_CYCLES_CUDA_BINARIES           OFF
+  - WITH_CYCLES_DEVICE_ONEAPI           OFF
+  - WITH_CYCLES_ONEAPI_BINARIES         OFF
+  - WITH_CYCLES_DEVICE_HIP              ON
+  - WITH_CYCLES_HIP_BINARIES            OFF
+  - WITH_CYCLES_DEVICE_HIPRT            OFF
+
+  Tests:
+  - WITH_GTESTS                         OFF
+  - CYCLES_TEST_DEVICES                 CPU
+  - WITH_CYCLES_TEST_OSL                OFF
+  - WITH_GPU_RENDER_TESTS               OFF
+  - WITH_GPU_BACKEND_TESTS              OFF
+  - WITH_GPU_DRAW_TESTS                 OFF
+  - WITH_GPU_COMPOSITOR_TESTS           OFF
+  - WITH_GPU_MESH_PAINT_TESTS           OFF
+  - WITH_UI_TESTS                       OFF
+  - WITH_UI_TESTS_HEADLESS              OFF
+  - WITH_UI_TESTS_VULKAN                ON
+  - WITH_GPU_RENDER_TESTS_VULKAN        OFF
+  - WITH_LINUX_OFFICIAL_RELEASE_TESTS   OFF
+
+  
+-- Configuring done (17.6s)
+-- Generating done (8.8s)
+-- Build files have been written to: D:/mira/build

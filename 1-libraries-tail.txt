@@ -1,0 +1,7 @@
+From https://projects.blender.org/blender/lib-windows_x64
+ * branch              4d0478217fd7f53e785cdbac95de8f726f35cd55 -> FETCH_HEAD
+Using libraries at 4d0478217fd7f53e785cdbac95de8f726f35cd55
+Updated Git hooks.
+Git LFS initialized.
+libraries: 4d0478217fd7f53e785cdbac95de8f726f35cd55 Mon Nov 2 07:33:52 2026 -0600
+7.1G	.
